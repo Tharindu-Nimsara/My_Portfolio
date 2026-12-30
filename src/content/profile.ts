@@ -1,7 +1,7 @@
 // Skills, roles, education and certificates.
 
 export const skills = [
-  { group: "Cloud and DevOps", items: ["Docker", "Docker Compose", "Nginx", "GitHub Actions", "Oracle Cloud", "AWS fundamentals", "Render", "Vercel"] },
+  { group: "Cloud and DevOps", items: ["Docker", "Docker Compose", "Nginx", "GitHub Actions", "Oracle Cloud", "AWS fundamentals", "Sentry", "Vercel"] },
   { group: "Languages", items: ["Java", "JavaScript", "TypeScript", "Python", "SQL"] },
   { group: "Backend", items: ["Spring Boot", "Node.js", "Express", "FastAPI", "REST APIs"] },
   { group: "Data", items: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Firebase", "Flyway"] },

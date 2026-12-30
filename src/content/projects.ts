@@ -161,69 +161,73 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "proxymaze-monitor",
-    name: "ProxyMaze Monitor",
+    slug: "cypher-clean",
+    name: "Cypher Clean",
     summary:
-      "A monitoring service that checks a pool of proxies, raises an alert when too many fail, and tells Slack, Discord and webhooks.",
+      "A Windows app that finds and clears old build folders such as node_modules, with automatic updates, error monitoring and a paid Pro plan.",
     description:
-      "ProxyMaze Monitor is a FastAPI and Docker service that checks proxies on a schedule and sends alerts to Slack, Discord and webhooks.",
-    role: "Built for ProxyMaze’26 with team Cypher Sentinels. All 16 commits are mine.",
-    when: "May 2026",
+      "Cypher Clean is an Electron app that clears old build folders on Windows, with checked releases, automatic updates and error monitoring.",
+    role: "I led a team of three. All 21 commits in this repository are mine.",
+    when: "April to May 2026",
     highlights: [
-      "Checks every proxy at the same time, every 5 seconds by default",
-      "One alert per incident, closed automatically on recovery",
-      "Failed deliveries are retried with longer waits each time",
+      "Cleared 19 GB from 37 folders on my own computer",
+      "Released through GitHub, with updates that install themselves",
+      "Errors in the app are reported to Sentry",
     ],
-    stack: ["Python", "FastAPI", "asyncio", "Docker", "Render", "Slack and Discord webhooks"],
-    code: "https://github.com/Tharindu-Nimsara/proxymaze-cyphersentinels",
+    stack: ["Electron", "Node.js", "Express", "electron-builder", "GitHub Releases", "Sentry", "Vercel"],
+    code: "https://github.com/celestinel-team/cypher-clean-single-app",
+    live: { label: "Download for Windows", url: "https://www.cypherclean.app/" },
+    image: {
+      src: "/images/cypher-clean.webp",
+      width: 1400,
+      height: 1160,
+      alt: "Cypher Clean app showing 7.85 GB that can be cleared from 30 folders, with a chart of the space used by each folder type",
+    },
     problem: [
-      "When a pool of servers starts to fail, someone has to know quickly. A tool that sends a message for every failed check gets ignored.",
-      "The service had to notice a real incident, send one clear alert, and say when it was over.",
+      "Every project leaves behind folders such as node_modules and .next. They can be rebuilt at any time, but they stay on the disk and fill it up.",
+      "Cypher Clean looks for 17 kinds of these folders, shows how much space each one takes, and clears the ones you choose. Every user runs their own copy, so releases and updates needed as much care as the app itself.",
     ],
-    flowTitle: "What happens when proxies start to fail",
+    flowTitle: "How a new version is released",
     flow: [
       {
-        title: "Check every proxy",
-        detail: "All proxies are checked at once, and each result is added to that proxy’s history.",
-        fallback: "A timeout counts as down, and one bad proxy does not hold up the rest.",
+        title: "Check the settings",
+        detail: "A script checks the server address and the release token before anything is built.",
+        fallback: "If a value is missing or points to a test server, the build stops.",
       },
       {
-        title: "Measure the failure rate",
-        detail: "The share of proxies that are down is compared with a 20% limit.",
+        title: "Build the installer",
+        detail: "The app is packaged for Windows, and the server address is added at this point.",
       },
       {
-        title: "Open one alert",
-        detail: "Reaching the limit opens a single alert, which is updated while the problem lasts.",
+        title: "Publish it",
+        detail: "The installer goes to GitHub Releases, with a file that describes the new version.",
       },
       {
-        title: "Tell people",
-        detail: "Slack, Discord and webhooks are notified in the background, so checks never wait.",
-        fallback: "If a receiver is down, delivery is tried again, up to 5 seconds apart.",
-      },
-      {
-        title: "Close the alert",
-        detail: "When the rate falls below the limit, the alert is closed and a recovery message goes out.",
+        title: "Update installed copies",
+        detail: "The app looks for a new version at start-up and every 6 hours, then downloads it and restarts.",
+        fallback: "If the check fails, the version already installed keeps working.",
       },
     ],
     decisions: [
       {
-        title: "No repeated messages",
+        title: "The AI key never reaches the user",
         detail:
-          "Each delivery is recorded by receiver, alert and event, so a message that got through is not sent again.",
+          "Pro analysis runs through a separate backend that holds the key. The app only knows the backend’s address.",
       },
       {
-        title: "Change settings while it runs",
-        detail: "The check interval and timeout can be changed through the API without a restart.",
+        title: "Change settings without a release",
+        detail:
+          "The error reporting address and the checkout link come from the backend, so they can change without a new installer.",
       },
       {
-        title: "Easy to host and watch",
+        title: "Being offline does not lock anyone out",
         detail:
-          "It ships as a Docker image, with a health check for the host and a metrics endpoint that counts checks, alerts and deliveries.",
+          "The licence is saved on the computer and checked again in the background each day. A network error does not remove Pro access.",
       },
     ],
     next: [
-      "Store alerts in a database. They live in memory today, so a restart clears them.",
-      "Give up on a receiver after a set time. Retries currently have no limit.",
+      "Move releases to GitHub Actions, so a new tag builds and publishes the installer.",
+      "Show people exactly what will be sent before an AI analysis runs.",
     ],
   },
   {
@@ -302,13 +306,6 @@ export const projects: Project[] = [
 ];
 
 export const moreProjects = [
-  {
-    name: "Cypher Clean",
-    detail: "Windows app that finds and clears old build folders such as node_modules. Has automatic updates, error monitoring and a paid Pro plan.",
-    stack: "Electron, Node.js, Express, Sentry, GitHub Releases",
-    url: "https://github.com/celestinel-team/cypher-clean-single-app",
-    label: "Code",
-  },
   {
     name: "MediMate",
     detail: "Medicine reminder app with caregiver alerts and 119 automated tests. Built in a team of three.",
