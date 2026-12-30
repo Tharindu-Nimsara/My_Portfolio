@@ -51,7 +51,7 @@
 </header>
 <main>
   <section>
-    <p>I build applications and run them in the cloud. I have deployed a containerised service on Oracle Cloud and built a GitHub Actions pipeline that tests a full system on every push. I am now building up my AWS skills.</p>
+    <p>I build applications and run them in the cloud. I have deployed a containerised service on Oracle Cloud and released a Windows app with automatic updates and error monitoring. I am now building up my AWS skills.</p>
   </section>
 
   <section>
@@ -67,8 +67,8 @@
       <dt>Cloud and DevOps</dt><dd>Docker, Docker Compose, Nginx, GitHub Actions, Oracle Cloud, Sentry, AWS fundamentals</dd>
       <dt>Languages</dt><dd>Java, JavaScript, TypeScript, Python, SQL</dd>
       <dt>Backend and web</dt><dd>Spring Boot, Node.js, Express, FastAPI, React, Next.js</dd>
-      <dt>Data</dt><dd>PostgreSQL, MySQL, MongoDB, Redis, Flyway</dd>
-      <dt>Testing</dt><dd>JUnit, Testcontainers, Playwright, pytest, Jest, k6</dd>
+      <dt>Data</dt><dd>PostgreSQL, MySQL, MongoDB, Redis, Firebase</dd>
+      <dt>Testing</dt><dd>pytest, Jest, k6, Postman</dd>
     </dl>
   </section>
 
@@ -80,14 +80,6 @@
       <ul>
         <li>Deployed the full service on Oracle Cloud with Docker Compose, behind an Nginx proxy with HTTPS.</li>
         <li>Added a Redis cache so popular links skip the database, plus rate limiting and a k6 load test script.</li>
-      </ul>
-    </div>
-    <div class="item">
-      <div class="row"><h3><a href="https://github.com/Tharindu-Nimsara/lab_system">Lab System</a>, management system for medical laboratories</h3><span>Jul 2026</span></div>
-      <p class="muted">GitHub Actions, Spring Boot, PostgreSQL, Flyway, Testcontainers, Playwright, Next.js. Solo project.</p>
-      <ul>
-        <li>Built a pipeline that runs backend tests, a frontend build and a browser test on every push.</li>
-        <li>Managed the database with 10 versioned migrations, and tested against a real PostgreSQL instance.</li>
       </ul>
     </div>
     <div class="item">
@@ -106,7 +98,15 @@
         <li>Planned an LKR 5 million promotion budget across 805 shops and gave every score a plain-language reason.</li>
       </ul>
     </div>
-    <p class="item"><b>Also built:</b> <a href="https://github.com/Tharindu-Nimsara/Medimate-Smart-medicine-reminder-app">MediMate</a> (React Native, Firebase, 119 automated tests), <a href="https://github.com/Tharindu-Nimsara/spare-parts-ecommerce-springboot-react">Spare Parts Store</a> (Spring Boot, MySQL, React)</p>
+    <div class="item">
+      <div class="row"><h3><a href="https://github.com/Tharindu-Nimsara/spare-parts-ecommerce-springboot-react">Spare Parts Store</a>, online shop for vehicle parts</h3><span>Jan 2026</span></div>
+      <p class="muted">Java, Spring Boot, Spring Security, Hibernate, MySQL, React. University project, built alone.</p>
+      <ul>
+        <li>Built a layered REST API with JWT login and separate admin and customer access.</li>
+        <li>Made checkout a single database transaction, so a stock shortage cancels the whole order safely.</li>
+      </ul>
+    </div>
+    <p class="item"><b>Also built:</b> <a href="https://github.com/Tharindu-Nimsara/Medimate-Smart-medicine-reminder-app">MediMate</a> (React Native, Firebase, 119 automated tests), <a href="https://github.com/Tharindu-Nimsara/AI-Chatbot-API">AI Chatbot API</a> (FastAPI, SQLite, pytest)</p>
   </section>
 
   <section>

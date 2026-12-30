@@ -58,7 +58,7 @@ export default function Home() {
         <div className={wrap}>
           <h2 className="text-4xl sm:text-5xl">Projects</h2>
           <p className="mt-4 max-w-2xl text-lg text-slate">
-            Four projects I can walk you through in detail, including what breaks and what I would do next.
+            Three projects I can walk you through in detail, including what breaks and what I would do next.
           </p>
 
           <div className="mt-14 space-y-20 sm:mt-20 sm:space-y-28">

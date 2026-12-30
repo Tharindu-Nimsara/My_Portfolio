@@ -98,69 +98,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "lab-system",
-    name: "Lab System",
-    summary:
-      "A management system for medical laboratories, with a GitHub Actions pipeline that tests the whole product on every push.",
-    description:
-      "A medical laboratory system built with Spring Boot, PostgreSQL and Next.js, tested on every push by a GitHub Actions pipeline.",
-    role: "Solo project.",
-    when: "July 2026",
-    highlights: [
-      "Three pipeline jobs: backend tests, frontend build and a browser test",
-      "Backend tests run against a real PostgreSQL database",
-      "10 versioned database migrations with Flyway",
-    ],
-    stack: ["GitHub Actions", "Java", "Spring Boot", "PostgreSQL", "Flyway", "Testcontainers", "Playwright", "Next.js"],
-    code: "https://github.com/Tharindu-Nimsara/lab_system",
-    problem: [
-      "A laboratory takes payments and issues medical results from the same system, so a broken release is expensive.",
-      "I built the system to register patients, bill tests, record results and print reports. Then I built a pipeline to catch mistakes before they reach a user.",
-    ],
-    flowTitle: "What GitHub Actions checks on every push",
-    flow: [
-      {
-        title: "Start the pipeline",
-        detail: "Every push and pull request, on any branch, starts three jobs side by side.",
-      },
-      {
-        title: "Test the backend",
-        detail: "The Java tests run against a real PostgreSQL 16 database.",
-        fallback: "The tests wait until the database reports that it is healthy.",
-      },
-      {
-        title: "Build the frontend",
-        detail: "TypeScript types are checked, then the Next.js app is built.",
-      },
-      {
-        title: "Use it like a receptionist",
-        detail: "A real browser logs in, registers a patient and bills a test on the running system.",
-        fallback: "The job checks the backend’s health for up to two minutes before the browser starts.",
-      },
-    ],
-    decisions: [
-      {
-        title: "Migrations own the database",
-        detail:
-          "Flyway applies each schema change in order. The application only checks that the tables match, and never changes them itself.",
-      },
-      {
-        title: "Settings come from the environment",
-        detail:
-          "The database address, mail server and laboratory details are environment variables, so the same build can run anywhere.",
-      },
-      {
-        title: "Outside services are off by default",
-        detail:
-          "Email and WhatsApp delivery only turn on when they are configured, so the system starts without those accounts.",
-      },
-    ],
-    next: [
-      "Add a deployment step. The pipeline tests every push but does not release it yet.",
-      "Automate encrypted database backups, and practise restoring them.",
-    ],
-  },
-  {
     slug: "cypher-clean",
     name: "Cypher Clean",
     summary:

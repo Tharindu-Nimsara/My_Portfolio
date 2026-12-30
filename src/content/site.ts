@@ -18,7 +18,7 @@ export const site = {
   shortName: "Tharindu Nimsara",
   title: "Tharindu Nimsara Waidyathilake | DevOps and cloud, Sri Lanka",
   description:
-    "Computer Science undergraduate in Sri Lanka focused on DevOps and cloud. Projects with Docker, Nginx, GitHub Actions, Spring Boot, Node.js and Python.",
+    "Computer Science undergraduate in Sri Lanka focused on DevOps and cloud. Projects with Docker, Nginx, Oracle Cloud, Node.js, Electron and Python.",
   email: "tharindunimsara42@gmail.com",
   phone: "+94 70 228 7863",
   whatsapp: `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`,
