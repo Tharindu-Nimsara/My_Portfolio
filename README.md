@@ -20,7 +20,7 @@ You do not need to touch the design to change the text.
 | Email, phone, WhatsApp number and message, LinkedIn, SEO title | `src/content/site.ts` |
 | Projects | `src/content/projects.ts` |
 | Skills, roles, education, certificates | `src/content/profile.ts` |
-| CV | Replace `public/Tharindu-Waidyathilake-CV.pdf` and keep the file name |
+| CV | Edit `cv/cv.html`, open it in Chrome or Edge, press Ctrl+P, and save as PDF (A4, background graphics on) over `public/Tharindu-Waidyathilake-CV.pdf` |
 | Images | `public/images/` |
 
 You can edit these files on github.com from your phone or laptop. Vercel publishes each change on its own, usually within a minute or two.

@@ -29,66 +29,201 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "medimate",
-    name: "MediMate",
+    slug: "snaplink",
+    name: "SnapLink",
     summary:
-      "An Android app that reminds people to take their medicine and alerts their caregivers when something goes wrong.",
+      "A URL shortener I packaged with Docker and run on my own cloud server, with Nginx, HTTPS and a Redis cache.",
     description:
-      "MediMate is a React Native and Firebase app for medicine reminders, caregiver monitoring and emergency SOS alerts, with 119 automated tests.",
-    role: "Team of three for our Mobile Computing course. Most of the commits are mine.",
-    when: "May to July 2026",
+      "SnapLink is a URL shortener running on Oracle Cloud with Docker Compose, Nginx, HTTPS, Redis and PostgreSQL. See how it is built and deployed.",
+    role: "Solo project, from database to deployment.",
+    when: "March 2026",
     highlights: [
-      "119 automated tests across 14 suites",
-      "Reminders ring and read aloud with no internet connection",
-      "Caregivers only see what the patient has approved",
+      "Runs on Oracle Cloud with Docker Compose, behind Nginx with HTTPS",
+      "Popular links are served from Redis without touching the database",
+      "Load test script for 100 users at once, written with k6",
     ],
-    stack: ["React Native", "Firebase Auth", "Cloud Firestore", "Cloud Functions", "Notifee", "Jest"],
-    code: "https://github.com/Tharindu-Nimsara/Medimate-Smart-medicine-reminder-app",
+    stack: ["Docker", "Docker Compose", "Nginx", "Oracle Cloud", "Redis", "PostgreSQL", "Node.js", "React"],
+    code: "https://github.com/Tharindu-Nimsara/url-shortner",
+    live: { label: "Open SnapLink", url: "https://snaplink.gleeze.com/" },
+    image: {
+      src: "/images/snaplink.webp",
+      width: 1200,
+      height: 750,
+      alt: "SnapLink home page with one box to shorten a long URL and another to analyse a short URL",
+    },
     problem: [
-      "Missing doses is common, and it hits older people and people with several conditions hardest. The family members who look after them usually find out too late.",
-      "MediMate gives the patient loud, spoken, full-screen reminders, and gives a linked caregiver a view of which doses were taken or missed.",
+      "A link shortener looks simple, but every click has to be fast and every click also has to be counted. Doing both in order makes people wait for the counting.",
+      "I built SnapLink to learn how caching, rate limiting and deployment work together in a real running service.",
     ],
-    flowTitle: "What happens when a patient holds the SOS button",
+    flowTitle: "What happens when someone opens a short link",
     flow: [
       {
-        title: "Read the phone’s location",
-        detail: "The app asks GPS for the current position.",
-        fallback: "If GPS fails, the alert still goes out and tells caregivers to call.",
+        title: "Check Redis",
+        detail: "If the link is in the cache, the visitor is redirected straight away.",
       },
       {
-        title: "Attach medical details",
-        detail: "Blood type, conditions, allergies and emergency contacts are copied into the alert.",
+        title: "Ask PostgreSQL",
+        detail: "Links that are not cached are looked up in the database, then cached for 24 hours.",
+        fallback: "Unknown links return a 404. Expired links return a 410.",
       },
       {
-        title: "Alert every linked caregiver",
-        detail: "Each caregiver’s phone rings with an alarm and shows where the patient is.",
-        fallback: "If one alert fails, the others are still sent and the failure is recorded.",
+        title: "Redirect",
+        detail: "The visitor goes to the original page.",
       },
       {
-        title: "Save the event",
-        detail: "The SOS stays open until it is resolved, and each caregiver is only rung once.",
+        title: "Count the click",
+        detail: "The click is saved in the background, so nobody waits for it.",
+        fallback: "If saving fails, the visitor has already been redirected.",
       },
     ],
     decisions: [
       {
-        title: "One file talks to the database",
+        title: "Limits should not take the service down",
         detail:
-          "Every service goes through a single Firestore module. Tests replace that one module, so the logic can be tested without a phone or a Firebase project.",
+          "The rate limiter uses Redis. If Redis has a problem, requests are allowed through instead of blocking everyone.",
       },
       {
-        title: "Built for older users first",
+        title: "One image for every environment",
         detail:
-          "Buttons are at least 60 pixels tall, contrast is high, and one colour is reserved for emergencies only.",
+          "The frontend reads its API address when the container starts, so moving to another server does not need a new build.",
       },
       {
-        title: "The AI key never reaches the phone",
-        detail:
-          "The medicine assistant runs through a Cloud Function that holds the key. It answers general questions and refuses to diagnose or change doses.",
+        title: "One command to run everything",
+        detail: "Docker Compose starts the frontend, backend, cache and HTTPS proxy together.",
       },
     ],
     next: [
-      "Send alerts through push notifications. Today the caregiver’s app has to be running for the alarm to ring.",
-      "Add Sinhala and Tamil. The data model already stores a language choice.",
+      "Add a pipeline that tests and deploys every push.",
+      "Match the cache time to the link’s expiry. A cached link can currently outlive its expiry date by up to a day.",
+    ],
+  },
+  {
+    slug: "lab-system",
+    name: "Lab System",
+    summary:
+      "A management system for medical laboratories, with a GitHub Actions pipeline that tests the whole product on every push.",
+    description:
+      "A medical laboratory system built with Spring Boot, PostgreSQL and Next.js, tested on every push by a GitHub Actions pipeline.",
+    role: "Solo project.",
+    when: "July 2026",
+    highlights: [
+      "Three pipeline jobs: backend tests, frontend build and a browser test",
+      "Backend tests run against a real PostgreSQL database",
+      "10 versioned database migrations with Flyway",
+    ],
+    stack: ["GitHub Actions", "Java", "Spring Boot", "PostgreSQL", "Flyway", "Testcontainers", "Playwright", "Next.js"],
+    code: "https://github.com/Tharindu-Nimsara/lab_system",
+    problem: [
+      "A laboratory takes payments and issues medical results from the same system, so a broken release is expensive.",
+      "I built the system to register patients, bill tests, record results and print reports. Then I built a pipeline to catch mistakes before they reach a user.",
+    ],
+    flowTitle: "What GitHub Actions checks on every push",
+    flow: [
+      {
+        title: "Start the pipeline",
+        detail: "Every push and pull request, on any branch, starts three jobs side by side.",
+      },
+      {
+        title: "Test the backend",
+        detail: "The Java tests run against a real PostgreSQL 16 database.",
+        fallback: "The tests wait until the database reports that it is healthy.",
+      },
+      {
+        title: "Build the frontend",
+        detail: "TypeScript types are checked, then the Next.js app is built.",
+      },
+      {
+        title: "Use it like a receptionist",
+        detail: "A real browser logs in, registers a patient and bills a test on the running system.",
+        fallback: "The job checks the backend’s health for up to two minutes before the browser starts.",
+      },
+    ],
+    decisions: [
+      {
+        title: "Migrations own the database",
+        detail:
+          "Flyway applies each schema change in order. The application only checks that the tables match, and never changes them itself.",
+      },
+      {
+        title: "Settings come from the environment",
+        detail:
+          "The database address, mail server and laboratory details are environment variables, so the same build can run anywhere.",
+      },
+      {
+        title: "Outside services are off by default",
+        detail:
+          "Email and WhatsApp delivery only turn on when they are configured, so the system starts without those accounts.",
+      },
+    ],
+    next: [
+      "Add a deployment step. The pipeline tests every push but does not release it yet.",
+      "Automate encrypted database backups, and practise restoring them.",
+    ],
+  },
+  {
+    slug: "proxymaze-monitor",
+    name: "ProxyMaze Monitor",
+    summary:
+      "A monitoring service that checks a pool of proxies, raises an alert when too many fail, and tells Slack, Discord and webhooks.",
+    description:
+      "ProxyMaze Monitor is a FastAPI and Docker service that checks proxies on a schedule and sends alerts to Slack, Discord and webhooks.",
+    role: "Built for ProxyMaze’26 with team Cypher Sentinels. All 16 commits are mine.",
+    when: "May 2026",
+    highlights: [
+      "Checks every proxy at the same time, every 5 seconds by default",
+      "One alert per incident, closed automatically on recovery",
+      "Failed deliveries are retried with longer waits each time",
+    ],
+    stack: ["Python", "FastAPI", "asyncio", "Docker", "Render", "Slack and Discord webhooks"],
+    code: "https://github.com/Tharindu-Nimsara/proxymaze-cyphersentinels",
+    problem: [
+      "When a pool of servers starts to fail, someone has to know quickly. A tool that sends a message for every failed check gets ignored.",
+      "The service had to notice a real incident, send one clear alert, and say when it was over.",
+    ],
+    flowTitle: "What happens when proxies start to fail",
+    flow: [
+      {
+        title: "Check every proxy",
+        detail: "All proxies are checked at once, and each result is added to that proxy’s history.",
+        fallback: "A timeout counts as down, and one bad proxy does not hold up the rest.",
+      },
+      {
+        title: "Measure the failure rate",
+        detail: "The share of proxies that are down is compared with a 20% limit.",
+      },
+      {
+        title: "Open one alert",
+        detail: "Reaching the limit opens a single alert, which is updated while the problem lasts.",
+      },
+      {
+        title: "Tell people",
+        detail: "Slack, Discord and webhooks are notified in the background, so checks never wait.",
+        fallback: "If a receiver is down, delivery is tried again, up to 5 seconds apart.",
+      },
+      {
+        title: "Close the alert",
+        detail: "When the rate falls below the limit, the alert is closed and a recovery message goes out.",
+      },
+    ],
+    decisions: [
+      {
+        title: "No repeated messages",
+        detail:
+          "Each delivery is recorded by receiver, alert and event, so a message that got through is not sent again.",
+      },
+      {
+        title: "Change settings while it runs",
+        detail: "The check interval and timeout can be changed through the API without a restart.",
+      },
+      {
+        title: "Easy to host and watch",
+        detail:
+          "It ships as a Docker image, with a health check for the host and a metrics endpoint that counts checks, alerts and deliveries.",
+      },
+    ],
+    next: [
+      "Store alerts in a database. They live in memory today, so a restart clears them.",
+      "Give up on a receiver after a set time. Retries currently have no limit.",
     ],
   },
   {
@@ -164,146 +299,35 @@ export const projects: Project[] = [
       "Host the app so people can try it without installing Python.",
     ],
   },
-  {
-    slug: "snaplink",
-    name: "SnapLink",
-    summary:
-      "A URL shortener with click analytics, running on its own server with Docker, Nginx and a Redis cache.",
-    description:
-      "SnapLink is a full-stack URL shortener built with React, Node.js, PostgreSQL and Redis, deployed with Docker and Nginx on Oracle Cloud.",
-    role: "Solo project, from database to deployment.",
-    when: "March 2026",
-    highlights: [
-      "Popular links are served from Redis without touching the database",
-      "Limits each visitor to 10 new links a minute",
-      "Load test script for 100 users at once, written with k6",
-    ],
-    stack: ["React", "Node.js", "Express", "PostgreSQL", "Redis", "Docker", "Nginx", "Oracle Cloud"],
-    code: "https://github.com/Tharindu-Nimsara/url-shortner",
-    live: { label: "Open SnapLink", url: "https://snaplink.gleeze.com/" },
-    image: {
-      src: "/images/snaplink.webp",
-      width: 1200,
-      height: 750,
-      alt: "SnapLink home page with one box to shorten a long URL and another to analyse a short URL",
-    },
-    problem: [
-      "A link shortener looks simple, but every click has to be fast and every click also has to be counted. Doing both in order makes people wait for the counting.",
-      "I built SnapLink to learn how caching, rate limiting and deployment work together in a real running service.",
-    ],
-    flowTitle: "What happens when someone opens a short link",
-    flow: [
-      {
-        title: "Check Redis",
-        detail: "If the link is in the cache, the visitor is redirected straight away.",
-      },
-      {
-        title: "Ask PostgreSQL",
-        detail: "Links that are not cached are looked up in the database, then cached for 24 hours.",
-        fallback: "Unknown links return a 404. Expired links return a 410.",
-      },
-      {
-        title: "Redirect",
-        detail: "The visitor goes to the original page.",
-      },
-      {
-        title: "Count the click",
-        detail: "The click is saved in the background, so nobody waits for it.",
-        fallback: "If saving fails, the visitor has already been redirected.",
-      },
-    ],
-    decisions: [
-      {
-        title: "Limits should not take the service down",
-        detail:
-          "The rate limiter uses Redis. If Redis has a problem, requests are allowed through instead of blocking everyone.",
-      },
-      {
-        title: "Index the columns that get searched",
-        detail:
-          "Lookups use the short code, and analytics group by date, so both columns have database indexes.",
-      },
-      {
-        title: "One command to run everything",
-        detail: "Docker Compose starts the frontend, backend and cache together.",
-      },
-    ],
-    next: [
-      "Match the cache time to the link’s expiry. A cached link can currently outlive its expiry date by up to a day.",
-      "Add accounts so people can manage their own links.",
-    ],
-  },
-  {
-    slug: "spare-parts-store",
-    name: "Spare Parts Store",
-    summary:
-      "An online shop for vehicle parts with a Java Spring Boot API, a React frontend and separate customer and admin access.",
-    description:
-      "A vehicle spare parts shop built with Java, Spring Boot, Spring Security, JWT, MySQL and React, with role-based access and safe checkout.",
-    role: "University full-stack project, built on my own.",
-    when: "January 2026",
-    highlights: [
-      "Checkout either finishes completely or changes nothing",
-      "JWT login with admin and customer roles",
-      "Deleted products stay in past orders",
-    ],
-    stack: ["Java", "Spring Boot", "Spring Security", "Hibernate", "MySQL", "React", "Tailwind CSS"],
-    code: "https://github.com/Tharindu-Nimsara/spare-parts-ecommerce-springboot-react",
-    problem: [
-      "A shop has to keep stock, orders and prices consistent, even when something fails halfway through a purchase.",
-      "I built the backend in layers (controllers, services and repositories) so that the rules live in one place and the API stays easy to follow.",
-    ],
-    flowTitle: "What happens at checkout",
-    flow: [
-      {
-        title: "Check who is asking",
-        detail: "A filter reads the JWT and sets the user’s role before any controller runs.",
-        fallback: "Without a valid token, the cart and checkout are closed.",
-      },
-      {
-        title: "Check and reduce stock",
-        detail: "Each item in the cart is compared with the stock that is left.",
-        fallback: "If one item is short, the whole order is rolled back and stock is untouched.",
-      },
-      {
-        title: "Record the price paid",
-        detail: "The price is copied into the order, so later price changes do not rewrite history.",
-      },
-      {
-        title: "Save the order and empty the cart",
-        detail: "Both happen in the same database transaction as the stock update.",
-      },
-    ],
-    decisions: [
-      {
-        title: "Hide products instead of deleting them",
-        detail: "Removing a product marks it inactive. It leaves the shop but stays readable in old orders.",
-      },
-      {
-        title: "Errors in one format",
-        detail: "A global handler turns exceptions into the same JSON shape, so the frontend handles them in one way.",
-      },
-    ],
-    next: [
-      "Lock stock rows during checkout so two people cannot buy the last item at the same moment.",
-      "Store prices as exact decimals and add service tests for checkout.",
-    ],
-  },
 ];
 
 export const moreProjects = [
+  {
+    name: "Cypher Clean",
+    detail: "Windows app that finds and clears old build folders such as node_modules. Has automatic updates, error monitoring and a paid Pro plan.",
+    stack: "Electron, Node.js, Express, Sentry, GitHub Releases",
+    url: "https://github.com/celestinel-team/cypher-clean-single-app",
+    label: "Code",
+  },
+  {
+    name: "MediMate",
+    detail: "Medicine reminder app with caregiver alerts and 119 automated tests. Built in a team of three.",
+    stack: "React Native, Firebase, Cloud Functions, Jest",
+    url: "https://github.com/Tharindu-Nimsara/Medimate-Smart-medicine-reminder-app",
+    label: "Code",
+  },
+  {
+    name: "Spare Parts Store",
+    detail: "Online shop with JWT login, admin and customer roles, and checkout that rolls back if anything fails.",
+    stack: "Java, Spring Boot, MySQL, React",
+    url: "https://github.com/Tharindu-Nimsara/spare-parts-ecommerce-springboot-react",
+    label: "Code",
+  },
   {
     name: "SLT Data Widget",
     detail: "Windows desktop widget that shows your SLT broadband balance and warns you when it runs low.",
     stack: "Python, Tkinter",
     url: "https://github.com/Tharindu-Nimsara/Data-balance-checker",
-    label: "Code",
-  },
-  {
-    name: "ProxyMaze’26 monitor",
-    detail: "API that checks proxies on a schedule, raises alerts, and sends them to webhooks, Slack and Discord with retries.",
-    stack: "Python, FastAPI",
-    url: "https://github.com/Tharindu-Nimsara/proxymaze-cyphersentinels",
     label: "Code",
   },
   {

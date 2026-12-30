@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tharindu Nimsara Waidyathilake - CV</title>
+<meta name="author" content="Tharindu Nimsara Waidyathilake">
+<meta name="description" content="CV of Tharindu Nimsara Waidyathilake, Computer Science undergraduate focused on DevOps and cloud">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Yaldevi:wght@700&display=block">
+<!-- To update the PDF: edit the text below, open this file in Chrome or Edge, press Ctrl+P,
+     choose "Save as PDF", paper A4, turn on "Background graphics", and save it over
+     public/Tharindu-Waidyathilake-CV.pdf. Keep it to one page. -->
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 210mm; margin: 0 auto; background: #fff; color: #0b1a3a; font: 400 9.4pt/1.42 "Hanken Grotesk", Arial, sans-serif; font-variant-ligatures: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: inherit; text-decoration: none; }
+  header { background: #ecf1f9; padding: 10mm 15mm 6.5mm; border-bottom: 1.2mm solid #1b45c4; }
+  h1 { font: 700 25pt/1.05 Yaldevi, "Trebuchet MS", sans-serif; }
+  .role { margin-top: 1.2mm; font-size: 11.5pt; font-weight: 600; color: #1b45c4; }
+  .contact { margin-top: 2.6mm; display: flex; flex-wrap: wrap; gap: 0 6mm; list-style: none; }
+  .break { flex-basis: 100%; }
+  main { padding: 5mm 15mm 0; }
+  section { margin-bottom: 3.9mm; }
+  h2 { font: 700 13pt/1.1 Yaldevi, "Trebuchet MS", sans-serif; color: #1b45c4; padding-bottom: 0.9mm; margin-bottom: 1.6mm; border-bottom: 0.3mm solid #c9d4e8; }
+  h3 { font-size: 10pt; font-weight: 600; line-height: 1.35; }
+  h3 a { color: #1b45c4; }
+  .row { display: flex; justify-content: space-between; gap: 6mm; align-items: baseline; }
+  .row span, .muted { color: #475674; }
+  .row span { white-space: nowrap; }
+  .item { margin-bottom: 2.1mm; }
+  .item:last-child { margin-bottom: 0; }
+  .item ul { padding-left: 4mm; }
+  .item li::marker { color: #1b45c4; }
+  .skills { display: grid; grid-template-columns: 34mm 1fr; gap: 0.4mm 0; }
+  dt, b { font-weight: 600; }
+  .line { margin-bottom: 0.5mm; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Tharindu Nimsara Waidyathilake</h1>
+  <p class="role">Computer Science undergraduate, DevOps and cloud</p>
+  <ul class="contact">
+    <li><a href="mailto:tharindunimsara42@gmail.com">tharindunimsara42@gmail.com</a></li>
+    <li><a href="tel:+94702287863">+94 70 228 7863</a></li>
+    <!-- When your domain is live, remove this comment to show it:
+    <li><a href="https://tharindunimsara.com">tharindunimsara.com</a></li>
+    -->
+    <li class="break"></li>
+    <li><a href="https://github.com/Tharindu-Nimsara">github.com/Tharindu-Nimsara</a></li>
+    <li><a href="https://www.linkedin.com/in/tharindu-nimsara-waidyathilake/">linkedin.com/in/tharindu-nimsara-waidyathilake</a></li>
+  </ul>
+</header>
+<main>
+  <section>
+    <p>I build applications and run them in the cloud. I have deployed a containerised service on Oracle Cloud and built a GitHub Actions pipeline that tests a full system on every push. I am now building up my AWS skills.</p>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div class="row line"><p><b>Bachelor of Computing (Hons) in Computer Science</b>, University of Sri Jayewardenepura</p><span>2024 to 2028 (expected)</span></div>
+    <!-- To show your GPA, remove this comment and fill it in: <p class="line">GPA: 0.00 / 4.00</p> -->
+    <div class="row line"><p><b>G.C.E. Advanced Level</b> (Combined Mathematics, Physics, Chemistry), Eheliyagoda Central College</p><span>2022</span></div>
+  </section>
+
+  <section>
+    <h2>Technical skills</h2>
+    <dl class="skills">
+      <dt>Cloud and DevOps</dt><dd>Docker, Docker Compose, Nginx, GitHub Actions, Oracle Cloud, AWS fundamentals</dd>
+      <dt>Languages</dt><dd>Java, JavaScript, TypeScript, Python, SQL</dd>
+      <dt>Backend and web</dt><dd>Spring Boot, Node.js, Express, FastAPI, React, Next.js</dd>
+      <dt>Data</dt><dd>PostgreSQL, MySQL, MongoDB, Redis, Flyway</dd>
+      <dt>Testing</dt><dd>JUnit, Testcontainers, Playwright, pytest, Jest, k6</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    <div class="item">
+      <div class="row"><h3><a href="https://github.com/Tharindu-Nimsara/url-shortner">SnapLink</a>, URL shortener with analytics</h3><span>Mar 2026</span></div>
+      <p class="muted">Docker, Nginx, Oracle Cloud, Redis, PostgreSQL, Node.js, React. Solo project.</p>
+      <ul>
+        <li>Deployed the full service on Oracle Cloud with Docker Compose, behind an Nginx proxy with HTTPS.</li>
+        <li>Added a Redis cache so popular links skip the database, plus rate limiting and a k6 load test script.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="row"><h3><a href="https://github.com/Tharindu-Nimsara/lab_system">Lab System</a>, management system for medical laboratories</h3><span>Jul 2026</span></div>
+      <p class="muted">GitHub Actions, Spring Boot, PostgreSQL, Flyway, Testcontainers, Playwright, Next.js. Solo project.</p>
+      <ul>
+        <li>Built a pipeline that runs backend tests, a frontend build and a browser test on every push.</li>
+        <li>Managed the database with 10 versioned migrations, and tested against a real PostgreSQL instance.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="row"><h3><a href="https://github.com/Tharindu-Nimsara/proxymaze-cyphersentinels">ProxyMaze Monitor</a>, uptime checks and alerting</h3><span>May 2026</span></div>
+      <p class="muted">Python, FastAPI, asyncio, Docker, Render. Team Cypher Sentinels.</p>
+      <ul>
+        <li>Built a service that checks a proxy pool every 5 seconds and opens one alert when 20% or more are down.</li>
+        <li>Sent alerts to Slack, Discord and webhooks, with retries and protection against repeated messages.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="row"><h3><a href="https://github.com/Tharindu-Nimsara/DataStorm7.0_Cypher_Sentinels_Round2_Enterprise_Codebase">Outlet Intelligence</a>, Data Storm 7.0 final round</h3><span>May 2026</span></div>
+      <p class="muted">Python, LightGBM, pandas, SHAP, Streamlit. Team Cypher Sentinels.</p>
+      <ul>
+        <li>Estimated the true sales potential of 20,000 Sri Lankan shops whose past sales were limited by stock.</li>
+        <li>Planned an LKR 5 million promotion budget across 805 shops and gave every score a plain-language reason.</li>
+      </ul>
+    </div>
+    <p class="item"><b>Also built:</b> <a href="https://github.com/celestinel-team/cypher-clean-single-app">Cypher Clean</a> (Electron desktop app with automatic updates, Sentry error monitoring and a paid plan), <a href="https://github.com/Tharindu-Nimsara/Medimate-Smart-medicine-reminder-app">MediMate</a> (React Native, Firebase, 119 automated tests), <a href="https://github.com/Tharindu-Nimsara/spare-parts-ecommerce-springboot-react">Spare Parts Store</a> (Spring Boot, MySQL, React)</p>
+  </section>
+
+  <section>
+    <h2>Leadership</h2>
+    <div class="row line"><p><b>Vice Chair</b>, AI Driven Sri Lanka, IEEE Young Professionals Sri Lanka</p><span>Mar 2026 to present</span></div>
+    <div class="row line"><p><b>University Ambassador</b>, IEEE Industry Applications Society, Sri Lanka Chapter</p><span>Jun 2025 to present</span></div>
+    <div class="row line"><p><b>Chief Editor</b>, Association of Computing Students, University of Sri Jayewardenepura</p><span>Jun 2025 to 2026</span></div>
+    <div class="row line"><p><b>Design and Content Team Lead</b>, Road to Legacy 2.0, IT LEGACY</p><span>Feb to Jun 2025</span></div>
+    <div class="row line"><p><b>Head of Design</b>, IEEE Student Branch, University of Sri Jayewardenepura</p><span>Term 2024/25</span></div>
+  </section>
+
+  <section>
+    <h2>Certificates and languages</h2>
+    <p><b>Certificates:</b> <a href="https://www.coursera.org/account/accomplishments/verify/NCN46AH2K2GN">AWS Cloud Technical Essentials</a> (2024), <a href="https://www.coursera.org/account/accomplishments/verify/Y3MC0DXLPVVZ">Edge AI Fundamentals</a> (2026), <a href="https://www.coursera.org/account/accomplishments/verify/TGJTCSVACZZE">Version Control</a> (Meta, 2025)</p>
+    <p><b>Languages:</b> English, Sinhala</p>
+  </section>
+</main>
+</body>
+</html>

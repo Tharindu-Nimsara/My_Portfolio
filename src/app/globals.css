@@ -46,6 +46,12 @@
   .cut { border-radius: 1.5rem; corner-shape: bevel; }
   .cut-sm { border-radius: 0.7rem; corner-shape: bevel; }
 
+  .portrait {
+    border-radius: 2.75rem;
+    corner-shape: bevel;
+    background: linear-gradient(160deg, #dbe5fb, #b4c8f5);
+  }
+
   .btn {
     display: inline-flex;
     align-items: center;
@@ -75,17 +81,8 @@
   .on-deep .link { color: #fff; }
 }
 
-/* The one page-load moment: light moves around the facets behind the portrait. */
-.facet { animation: glint 1.1s ease-out both; }
-@keyframes glint {
-  0% { opacity: 0.25; }
-  55% { opacity: 1; filter: brightness(1.45); }
-  100% { opacity: 1; filter: none; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .facet { animation: none; }
   * { transition: none !important; }
 }
 

@@ -16,7 +16,7 @@ const jsonLd = {
     alternateName: [site.shortName, "Tharindu Waidyathilake"],
     url: site.url,
     image: `${site.url}/images/tharindu.webp`,
-    jobTitle: "Computer Science undergraduate and full-stack developer",
+    jobTitle: "Computer Science undergraduate, DevOps and cloud",
     description: site.description,
     email: `mailto:${site.email}`,
     address: { "@type": "PostalAddress", addressCountry: "LK" },
@@ -39,11 +39,11 @@ export default function Home() {
       <section className={`${wrap} grid items-center gap-12 pt-8 pb-20 sm:pt-12 md:grid-cols-[1.35fr_1fr] md:pb-28`}>
         <div>
           <h1 className="text-[2.6rem] sm:text-6xl lg:text-[4.25rem]">
-            <span className="block">I&rsquo;m Tharindu.</span> I build web and mobile apps end to end.
+            <span className="block">I&rsquo;m Tharindu.</span> I build apps and run them in the cloud.
           </h1>
           <p className="mt-6 max-w-xl text-lg text-slate sm:text-xl">
-            I study Computer Science at the University of Sri Jayewardenepura, and I&rsquo;m looking for a{" "}
-            <strong className="font-semibold text-ink">software engineering internship</strong> in Sri Lanka.
+            I study Computer Science at the University of Sri Jayewardenepura in Sri Lanka. I focus on DevOps and
+            cloud, work with Docker, Nginx and GitHub Actions, and am building up my AWS skills.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#projects" className="btn btn-primary w-full sm:w-auto md:w-full lg:w-auto">See my projects</a>

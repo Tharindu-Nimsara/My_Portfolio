@@ -1,13 +1,12 @@
 // Skills, roles, education and certificates.
 
 export const skills = [
+  { group: "Cloud and DevOps", items: ["Docker", "Docker Compose", "Nginx", "GitHub Actions", "Oracle Cloud", "AWS fundamentals", "Render", "Vercel"] },
   { group: "Languages", items: ["Java", "JavaScript", "TypeScript", "Python", "SQL"] },
-  { group: "Web and mobile", items: ["React", "Next.js", "React Native", "Tailwind CSS", "Flutter"] },
   { group: "Backend", items: ["Spring Boot", "Node.js", "Express", "FastAPI", "REST APIs"] },
-  { group: "Data", items: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Firebase"] },
-  { group: "Testing and delivery", items: ["Jest", "Vitest", "pytest", "k6", "Postman", "Git", "Docker", "Nginx", "Vercel"] },
-  { group: "Machine learning", items: ["scikit-learn", "LightGBM", "pandas", "SHAP", "LangChain"] },
-  { group: "Design", items: ["Figma", "UI and UX design"] },
+  { group: "Data", items: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Firebase", "Flyway"] },
+  { group: "Testing", items: ["JUnit", "Testcontainers", "Playwright", "pytest", "Jest", "k6", "Postman"] },
+  { group: "Frontend", items: ["React", "Next.js", "Tailwind CSS"] },
 ];
 
 export const roles = [
@@ -67,6 +66,12 @@ export const education = [
 
 export const certificates = [
   {
+    title: "AWS Cloud Technical Essentials",
+    issuer: "Amazon Web Services on Coursera",
+    date: "Mar 2024",
+    url: "https://www.coursera.org/account/accomplishments/verify/NCN46AH2K2GN",
+  },
+  {
     title: "Edge AI Fundamentals",
     issuer: "Edge Impulse",
     date: "Mar 2026",
@@ -77,11 +82,5 @@ export const certificates = [
     issuer: "Meta",
     date: "Jun 2025",
     url: "https://www.coursera.org/account/accomplishments/verify/TGJTCSVACZZE",
-  },
-  {
-    title: "AWS Cloud Technical Essentials",
-    issuer: "Amazon Web Services on Coursera",
-    date: "Mar 2024",
-    url: "https://www.coursera.org/account/accomplishments/verify/NCN46AH2K2GN",
   },
 ];

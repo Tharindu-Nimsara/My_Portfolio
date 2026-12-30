@@ -4,9 +4,9 @@ export function Contact() {
   return (
     <footer id="contact" className="on-deep bg-deep text-white">
       <div className="mx-auto max-w-6xl px-5 pt-16 pb-28 sm:px-8 sm:pt-24 sm:pb-16">
-        <h2 className="max-w-2xl text-4xl sm:text-5xl">Have an internship opening?</h2>
+        <h2 className="max-w-2xl text-4xl sm:text-5xl">Get in touch</h2>
         <p className="mt-4 max-w-xl text-lg text-[#d5dffb]">
-          I would be glad to hear about it. WhatsApp and email both reach me directly.
+          WhatsApp and email both reach me directly.
         </p>
         <div className="no-print mt-8 flex flex-wrap gap-3">
           <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-padma">
